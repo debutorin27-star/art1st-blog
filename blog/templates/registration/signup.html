@@ -1,0 +1,29 @@
+{% extends 'blog/base.html' %}
+{% block title %}Регистрация — Art1st{% endblock %}
+{% block content %}
+  <section class="mb-6 p-6 rounded-2xl text-white bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 shadow" data-aos="fade-up">
+    <h1 class="text-2xl font-bold">Создать аккаунт</h1>
+    <p class="opacity-90 mt-1">Присоединяйтесь к сообществу Art1st.</p>
+  </section>
+  <form method="post" class="space-y-4 max-w-md bg-white p-6 rounded-2xl shadow" data-aos="fade-up">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div class="space-y-1">
+      <label class="block text-sm" for="id_username">Имя пользователя</label>
+      {{ form.username }}
+      {{ form.username.errors }}
+    </div>
+    <div class="space-y-1">
+      <label class="block text-sm" for="id_password1">Пароль</label>
+      {{ form.password1 }}
+      {{ form.password1.errors }}
+    </div>
+    <div class="space-y-1">
+      <label class="block text-sm" for="id_password2">Подтверждение пароля</label>
+      {{ form.password2 }}
+      {{ form.password2.errors }}
+    </div>
+    <button class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded">Создать аккаунт</button>
+  </form>
+  <p class="mt-4 text-sm">Уже есть аккаунт? <a class="text-indigo-600" href="{% url 'login' %}">Войти</a></p>
+{% endblock %}

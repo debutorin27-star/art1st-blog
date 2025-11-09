@@ -1,0 +1,23 @@
+﻿{% if page_obj.has_previous or page_obj.has_next %}
+  <div class="flex items-center justify-between mt-6 text-sm">
+    {% if page_obj.has_previous %}
+      <a class="px-3 py-2 rounded-xl border hover:bg-gray-100"
+         href="?page={{ page_obj.previous_page_number }}{% if q %}&q={{ q|urlencode }}{% endif %}">
+        ◀ Назад
+      </a>
+    {% else %}
+      <span></span>
+    {% endif %}
+
+    <span class="text-gray-500">Стр. {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
+
+    {% if page_obj.has_next %}
+      <a class="px-3 py-2 rounded-xl border hover:bg-gray-100"
+         href="?page={{ page_obj.next_page_number }}{% if q %}&q={{ q|urlencode }}{% endif %}">
+        Вперёд ▶
+      </a>
+    {% else %}
+      <span></span>
+    {% endif %}
+  </div>
+{% endif %}

@@ -1,0 +1,15 @@
+﻿{% extends 'blog/base.html' %}
+{% block title %}Об авторе — Art1st{% endblock %}
+{% block content %}
+  <section class="grid md:grid-cols-[120px,1fr] gap-6 items-start" data-aos="fade-up">
+    <img src="{{ request.user.authorprofile.avatar_url|default:'#' }}" alt="avatar"
+         class="w-28 h-28 rounded-full object-cover bg-gray-200">
+    <div>
+      <h1 class="text-3xl font-bold">Привет! Это Art1st.</h1>
+      <p class="mt-3 text-gray-700">
+        С 19.08.2022 делюсь заметками и опытом по Data Science. Пишу про прикладной ML,
+        практики MLOps, обработку текста (NLP) и полезные инструменты для разработки.
+      </p>
+    </div>
+  </section>
+{% endblock %}

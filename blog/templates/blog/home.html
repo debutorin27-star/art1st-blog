@@ -1,0 +1,31 @@
+﻿{% extends 'blog/base.html' %}
+{% block title %}Главная — Art1st{% endblock %}
+{% block content %}
+  <section class="mb-8 p-6 rounded-2xl text-white bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 shadow" data-aos="fade-up">
+    <h1 class="text-3xl font-bold">Добро пожаловать в Art1st</h1>
+    <p class="opacity-90 mt-2">Читайте, пишите и делитесь историями.{% if current_tag %} Фильтр по тегу #{{ current_tag.name }}{% endif %}</p>
+  </section>
+
+  {% if all_tags %}
+  <div class="flex flex-wrap gap-2 mb-6" data-aos="fade-up">
+    {% for t in all_tags %}
+      <a href="{% url 'blog:by_tag' t.slug %}"
+         class="px-3 py-1 rounded-full border hover:bg-gray-100 text-sm {% if current_tag and current_tag.pk == t.pk %}bg-gray-900 text-white border-gray-900{% endif %}">
+        #{{ t.name }}
+      </a>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <div id="post-list">
+    <div class="grid gap-4">
+      {% for post in posts %}
+        {% include 'blog/includes/post_card.html' with post=post %}
+      {% empty %}
+        <p class="text-gray-500">Постов пока нет.</p>
+      {% endfor %}
+    </div>
+
+    {% include 'blog/includes/pagination.html' with page_obj=page_obj %}
+  </div>
+{% endblock %}
