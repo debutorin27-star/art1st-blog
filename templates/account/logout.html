@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Выход — dev.blog{% endblock %}
+
+{% block content %}
+<div class="form-layout">
+    <div class="form-card">
+        <h1 class="page-title">Выход из аккаунта</h1>
+        <p class="form-subtitle">
+            Ты собираешься выйти из dev.blog. Твои посты и комментарии никуда не денутся,
+            но для редактирования нужно будет снова войти.
+        </p>
+
+        <form method="post" action="{% url 'account_logout' %}" class="form">
+            {% csrf_token %}
+            <p>Точно выйти?</p>
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">Да, выйти</button>
+                <a href="{% url 'blog:index' %}" class="btn-secondary">
+                    Отмена
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

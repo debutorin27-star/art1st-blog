@@ -1,0 +1,408 @@
+/* ==== БАЗА ==== */
+
+body.page {
+    font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    margin: 0;
+    background: #fdfdfd;
+    color: #111;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 32px;
+    border-bottom: 4px solid #111;
+    background: #ffeb3b;
+}
+
+.logo {
+    font-weight: 900;
+    font-size: 28px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+
+.nav a,
+.nav-link {
+    text-decoration: none;
+    font-weight: 600;
+    color: #111;
+    border-bottom: 2px solid transparent;
+    padding: 4px 6px;
+}
+
+.nav a:hover,
+.nav-link:hover {
+    border-bottom-color: #111;
+}
+
+.nav-link-login,
+.nav-link-signup {
+    border: 2px solid #111;
+    padding: 4px 10px;
+}
+
+.nav-link-signup {
+    background: #111;
+    color: #ffeb3b;
+}
+
+.nav-icon {
+    margin-right: 4px;
+    font-size: 14px;
+}
+
+.content {
+    padding: 32px;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.footer {
+    border-top: 4px solid #111;
+    padding: 16px 32px;
+    font-size: 12px;
+    text-transform: uppercase;
+    background: #eee;
+}
+
+/* ==== ЗАГОЛОВКИ / ТЕКСТ ==== */
+
+.page-title {
+    font-size: 32px;
+    text-transform: uppercase;
+    margin: 0 0 12px;
+}
+
+.page-subtitle {
+    font-size: 18px;
+    margin: 0 0 12px;
+}
+
+.section-title {
+    font-size: 20px;
+    margin-top: 32px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+}
+
+.section-subtitle {
+    font-size: 16px;
+    margin-top: 24px;
+    margin-bottom: 12px;
+}
+
+/* ==== ЛЕНТА ПОСТОВ ==== */
+
+.post-list h1 {
+    font-size: 32px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+}
+
+.post-card {
+    padding: 16px;
+    margin-bottom: 16px;
+    border-left: 6px solid #111;
+    background: #fff;
+    box-shadow: 4px 4px 0 #111;
+}
+
+.post-card h2 {
+    margin-top: 0;
+    font-size: 24px;
+}
+
+.post-card h2 a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.post-card h2 a:hover {
+    text-decoration: underline;
+}
+
+.post-card .meta,
+.post-detail-meta {
+    font-size: 12px;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 8px;
+}
+
+.tags a {
+    font-size: 12px;
+    text-decoration: none;
+    margin-right: 6px;
+    background: #111;
+    color: #ffeb3b;
+    padding: 2px 6px;
+}
+
+/* ==== ПОИСК ==== */
+
+.search-form {
+    margin-bottom: 24px;
+}
+
+.search-form input {
+    padding: 8px;
+    border: 2px solid #111;
+    outline: none;
+}
+
+.search-form button {
+    padding: 8px 16px;
+    border: 2px solid #111;
+    background: #111;
+    color: #ffeb3b;
+    cursor: pointer;
+}
+
+/* ==== ДЕТАЛЬ ПОСТА ==== */
+
+.post-detail {
+    background: #fff;
+    padding: 24px;
+    box-shadow: 4px 4px 0 #111;
+    border-left: 6px solid #111;
+}
+
+.post-detail-header {
+    margin-bottom: 16px;
+}
+
+.post-body {
+    margin-top: 16px;
+    line-height: 1.6;
+    font-size: 16px;
+    white-space: pre-wrap;
+}
+
+.post-detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+/* ==== КОММЕНТАРИИ ==== */
+
+.comments {
+    margin-top: 32px;
+}
+
+.comment {
+    border-top: 1px dotted #ccc;
+    padding: 8px 0;
+}
+
+.comment-meta {
+    font-size: 12px;
+    opacity: 0.7;
+    margin-bottom: 4px;
+}
+
+.comment-body {
+    font-size: 14px;
+}
+
+.comment-form {
+    margin-top: 24px;
+}
+
+/* ==== ОБЩИЕ КНОПКИ ==== */
+
+.btn-primary {
+    padding: 10px 20px;
+    border: 2px solid #111;
+    background: #111;
+    color: #ffeb3b;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 #111;
+}
+
+.btn-secondary {
+    display: inline-block;
+    padding: 8px 16px;
+    border: 2px solid #111;
+    background: #fff;
+    color: #111;
+    font-weight: 600;
+    text-decoration: none;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.btn-secondary:hover {
+    background: #111;
+    color: #ffeb3b;
+}
+
+.btn-link {
+    text-decoration: none;
+    font-size: 14px;
+    border-bottom: 1px solid #111;
+}
+
+/* ==== ФОРМЫ (общие) ==== */
+
+.form-layout {
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.form-card {
+    background: #fff;
+    padding: 24px;
+    box-shadow: 4px 4px 0 #111;
+    border-left: 6px solid #111;
+    margin-bottom: 24px;
+}
+
+.form-card-dark {
+    background: #111;
+    color: #ffeb3b;
+    box-shadow: 4px 4px 0 #111;
+}
+
+.form-card-dark .page-subtitle,
+.form-card-dark h2 {
+    color: #ffeb3b;
+}
+
+.form-subtitle {
+    margin-top: 0;
+    margin-bottom: 16px;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.form {
+    margin-top: 8px;
+}
+
+.form-row {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 12px;
+}
+
+.form-row label {
+    font-size: 12px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.form-row input,
+.form-row textarea {
+    padding: 8px;
+    border: 2px solid #111;
+    outline: none;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.form-row textarea {
+    min-height: 160px;
+    resize: vertical;
+}
+
+.form-row input:focus,
+.form-row textarea:focus {
+    box-shadow: 3px 3px 0 #111;
+}
+
+.checkbox-row {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+}
+
+.form-help {
+    font-size: 11px;
+    opacity: 0.7;
+    margin-top: 2px;
+}
+
+.form-footer-links {
+    margin-top: 16px;
+    font-size: 14px;
+}
+
+.form-footer-links a {
+    text-decoration: none;
+    border-bottom: 1px solid #111;
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+/* ==== AUTH LAYOUT ==== */
+
+.auth-grid {
+    display: grid;
+    grid-template-columns: 2fr 1.2fr;
+    gap: 32px;
+    align-items: flex-start;
+}
+
+@media (max-width: 800px) {
+    .auth-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==== СОЦКНОПКИ ==== */
+
+.social-list {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+.social-list li {
+    margin-bottom: 10px;
+}
+
+.btn-social {
+    display: inline-block;
+    padding: 8px 16px;
+    text-decoration: none;
+    font-weight: 700;
+    text-transform: uppercase;
+    border: 2px solid #fff;
+    background: #fff;
+    color: #111;
+}
+
+/* Индивидуальные цвета под провайдеры (по желанию можно усилить) */
+.btn-google {
+    border-color: #4285f4;
+}
+
+.btn-facebook {
+    border-color: #1877f2;
+}
+
+.btn-vk {
+    border-color: #4c75a3;
+}

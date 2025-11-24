@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}dev.blog{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+
+    <!-- Иконки сайта: будут одинаково на всех страницах -->
+    <link rel="icon" type="image/x-icon" href="{% static 'favicon.ico' %}">
+    <link rel="apple-touch-icon" href="{% static 'apple-touch-icon.png' %}">
+    <link rel="apple-touch-icon-precomposed" href="{% static 'apple-touch-icon-precomposed.png' %}">
+</head>
+<body class="page">
+<header class="header">
+    <div class="logo">/dev.blog</div>
+    <nav class="nav">
+        <a href="{% url 'blog:index' %}" class="nav-link">Главная</a>
+        <a href="{% url 'blog:search' %}" class="nav-link">Поиск</a>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'blog:my_posts' %}" class="nav-link nav-link-user">
+                <span class="nav-icon">👤</span> Мои посты
+            </a>
+            <a href="{% url 'blog:post_create' %}" class="nav-link nav-link-new">
+                <span class="nav-icon">✎</span> Новый пост
+            </a>
+            <a href="{% url 'blog:toggle_subscription' %}" class="nav-link nav-link-sub">
+                <span class="nav-icon">✉</span>
+                {% if user.subscription.is_active %}
+                    Отписаться
+                {% else %}
+                    Подписаться
+                {% endif %}
+            </a>
+            <a href="{% url 'account_logout' %}" class="nav-link nav-link-logout">
+                <span class="nav-icon">⇦</span> Выход
+            </a>
+        {% else %}
+            <a href="{% url 'account_login' %}" class="nav-link nav-link-login">
+                <span class="nav-icon">⇨</span> Вход
+            </a>
+            <a href="{% url 'account_signup' %}" class="nav-link nav-link-signup">
+                <span class="nav-icon">★</span> Регистрация
+            </a>
+        {% endif %}
+    </nav>
+</header>
+
+<main class="content">
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+    <div>
+        © {% if user.is_authenticated %}{{ user.username }}{% else %}аноним{% endif %},
+        {% now "Y" %}
+    </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {% if post %}Редактировать пост{% else %}Новый пост{% endif %} — dev.blog
+{% endblock %}
+
+{% block content %}
+<div class="form-layout">
+    <div class="form-card">
+        <h1 class="page-title">
+            {% if post %}Редактировать пост{% else %}Новый пост{% endif %}
+        </h1>
+        <p class="form-subtitle">
+            Поделись опытом по FastAPI, Django, ML, NLP или любой другой технологии.
+        </p>
+
+        <form method="post" class="form">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+
+            {% for field in form %}
+                <div class="form-row">
+                    {{ field.label_tag }}
+                    {{ field }}
+                    {% if field.help_text %}
+                        <div class="form-help">{{ field.help_text }}</div>
+                    {% endif %}
+                    {{ field.errors }}
+                </div>
+            {% endfor %}
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">Сохранить</button>
+                {% if post %}
+                    <a href="{% url 'blog:post_detail' slug=post.slug %}"
+                       class="btn-secondary">
+                        Отмена
+                    </a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

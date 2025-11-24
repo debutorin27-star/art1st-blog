@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }} — dev.blog{% endblock %}
+
+{% block content %}
+<article class="post-detail">
+    <header class="post-detail-header">
+        <h1 class="page-title">{{ post.title }}</h1>
+        <div class="post-detail-meta">
+            Автор: {{ post.author.username }}
+            · Время чтения: {{ post.reading_time }} мин
+            {% if post.published_at %}
+                · Опубликовано: {{ post.published_at|date:"d.m.Y H:i" }}
+            {% endif %}
+        </div>
+        <div class="tags">
+            {% for tag in post.tags.all %}
+                <a href="{% url 'blog:search' %}?tag={{ tag.slug }}">#{{ tag.name }}</a>
+            {% endfor %}
+        </div>
+    </header>
+
+    <div class="post-body">
+        {{ post.content|linebreaksbr }}
+    </div>
+
+    <div class="post-detail-actions">
+        {% if user == post.author %}
+            <a href="{% url 'blog:post_edit' slug=post.slug %}" class="btn-secondary">
+                ✎ Редактировать
+            </a>
+        {% endif %}
+        <a href="{% url 'blog:index' %}" class="btn-link">
+            ← Вернуться к ленте
+        </a>
+    </div>
+</article>
+
+<section class="comments">
+    <h2 class="section-title">Комментарии</h2>
+    {% for comment in comments %}
+        <div class="comment">
+            <div class="comment-meta">
+                {{ comment.user.username }} · {{ comment.created_at|date:"d.m.Y H:i" }}
+            </div>
+            <div class="comment-body">
+                {{ comment.content|linebreaksbr }}
+            </div>
+        </div>
+    {% empty %}
+        <p>Пока нет комментариев.</p>
+    {% endfor %}
+</section>
+
+{% if user.is_authenticated %}
+<section class="comment-form">
+    <h3 class="section-subtitle">Оставить комментарий</h3>
+    <form method="post" class="form">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+
+        {% for field in form %}
+            <div class="form-row">
+                {{ field.label_tag }}
+                {{ field }}
+                {{ field.errors }}
+            </div>
+        {% endfor %}
+
+        <button type="submit" class="btn-primary">Отправить</button>
+    </form>
+</section>
+{% else %}
+<p>
+    Чтобы комментировать, <a href="{% url 'account_login' %}">войдите</a>.
+</p>
+{% endif %}
+{% endblock %}

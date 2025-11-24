@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Еженедельные обновления</title>
+</head>
+<body>
+<h1>Привет, {{ user.username }}!</h1>
+<p>Вот новые посты за неделю:</p>
+<ul>
+    {% for post in posts %}
+        <li>
+            <strong>{{ post.title }}</strong> —
+            автор {{ post.author.username }} —
+            опубликован {{ post.published_at }}
+        </li>
+    {% endfor %}
+</ul>
+<p>Заходи на сайт, чтобы почитать подробнее.</p>
+</body>
+</html>

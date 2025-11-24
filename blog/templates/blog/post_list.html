@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Лента — dev.blog{% endblock %}
+
+{% block content %}
+<div class="post-list">
+    {% if query %}
+        <h1>Результаты поиска: "{{ query }}"</h1>
+    {% elif my_posts %}
+        <h1>Мои посты</h1>
+    {% else %}
+        <h1>Лента</h1>
+    {% endif %}
+
+    <form action="{% url 'blog:search' %}" method="get" class="search-form">
+        <input type="text" name="q" placeholder="поиск по тексту, тегам, автору">
+        <button type="submit">Найти</button>
+    </form>
+
+    {% for post in posts %}
+        <article class="post-card">
+            <h2>
+                <a href="{% url 'blog:post_detail' slug=post.slug %}">
+                    {{ post.title }}
+                </a>
+            </h2>
+            <div class="meta">
+                Автор: {{ post.author.username }} ·
+                Время чтения: {{ post.reading_time }} мин
+            </div>
+
+            <p>
+                {% if post.summary %}
+                    {{ post.summary|truncatechars:50 }}
+                {% else %}
+                    {{ post.content|truncatechars:50 }}
+                {% endif %}
+            </p>
+
+            <div class="tags">
+                {% for tag in post.tags.all %}
+                    <a href="{% url 'blog:search' %}?tag={{ tag.slug }}">#{{ tag.name }}</a>
+                {% endfor %}
+            </div>
+        </article>
+    {% empty %}
+        <p>Постов пока нет.</p>
+    {% endfor %}
+</div>
+{% endblock %}

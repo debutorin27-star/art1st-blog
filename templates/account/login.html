@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load socialaccount %}
+
+{% block title %}Вход — dev.blog{% endblock %}
+
+{% block content %}
+<div class="form-layout">
+    <div class="auth-grid">
+        <div class="form-card">
+            <h1 class="page-title">Вход</h1>
+            <p class="form-subtitle">
+                Авторизуйся, чтобы писать посты про FastAPI, Django, ML и NLP.
+            </p>
+
+            <form method="post" action="{% url 'account_login' %}" class="form">
+                {% csrf_token %}
+                {{ form.non_field_errors }}
+
+                <div class="form-row">
+                    {{ form.login.label_tag }}
+                    {{ form.login }}
+                    {{ form.login.errors }}
+                </div>
+
+                <div class="form-row">
+                    {{ form.password.label_tag }}
+                    {{ form.password }}
+                    {{ form.password.errors }}
+                </div>
+
+                <div class="form-row checkbox-row">
+                    {{ form.remember }}
+                    {{ form.remember.label_tag }}
+                </div>
+
+                <button type="submit" class="btn-primary">Войти</button>
+            </form>
+
+            <p class="form-footer-links">
+                <a href="{% url 'account_reset_password' %}">Забыли пароль?</a><br>
+                Нет аккаунта?
+                <a href="{% url 'account_signup' %}">Зарегистрироваться</a>
+            </p>
+        </div>
+
+        <div class="form-card form-card-dark">
+            <h2 class="page-subtitle">Войти через соцсети</h2>
+            {% providers_media_js %}
+            {% include "socialaccount/snippets/provider_list.html" with process="login" %}
+        </div>
+    </div>
+</div>
+{% endblock %}

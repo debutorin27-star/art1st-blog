@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pdb
+*.egg-info/
+*.egg
+
+# Virtual env
+venv/
+.env/
+.venv/
+
+# OS
+.DS_Store
+
+# Django
+*.log
+db.sqlite3
+media/
+staticfiles/
+local_settings.py
+
+# Migrations cache (оставим сами файлы миграций)
+*/__pycache__/
+
+# VSCode / IDE
+.vscode/
+.idea/
